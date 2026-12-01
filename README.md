@@ -72,11 +72,11 @@ I learn by building practical applications, exploring intelligent systems, and w
 
 <img src="https://streak-stats.demolab.com?user=AyushDey10&hide_border=false&border_radius=16&background=0A0E1F&stroke=1C2850&ring=22E4FF&fire=FF3D9A&currStreakNum=FFFFFF&sideNums=FFFFFF&currStreakLabel=22E4FF&sideLabels=8B5CF6&dates=8091BB" width="82%" alt="GitHub contribution streak" />
 
-<img src="https://github-readme-activity-graph.vercel.app/graph?username=AyushDey10&bg_color=0A0E1F&color=22E4FF&line=8B5CF6&point=FF3D9A&area=true&area_color=8B5CF6&title_color=22E4FF&hide_border=true&radius=16&custom_title=Contribution%20Signal" width="100%" alt="Contribution activity graph" />
+<img src="assets/activity.svg" width="100%" alt="Contribution activity — last 30 days" />
 
-<img src="https://github-profile-trophy.vercel.app/?username=AyushDey10&theme=tokyonight&no-frame=true&no-bg=true&margin-w=8&column=4" width="100%" alt="GitHub trophies" />
+<img src="assets/trophies.svg" width="100%" alt="Achievements" />
 
-<img src="https://github-contributor-stats.vercel.app/api?username=AyushDey10&limit=5&theme=dark&combine_all_yearly_contributions=true" width="85%" alt="Top contributed repositories" />
+<img src="assets/top-repos.svg" width="100%" alt="Top repositories by commits" />
 
 <img src="https://quotes-github-readme.vercel.app/api?type=horizontal&theme=tokyonight" width="85%" alt="Random developer quote" />
 
