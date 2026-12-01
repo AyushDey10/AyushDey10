@@ -87,10 +87,7 @@ I learn by building practical applications, exploring intelligent systems, and w
 <div align="center"><img src="assets/h-snake.svg" width="100%" alt="05 — The Snake" /></div>
 
 <div align="center">
-<picture>
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/AyushDey10/AyushDey10/output/github-contribution-grid-snake.svg" />
-  <img src="https://raw.githubusercontent.com/AyushDey10/AyushDey10/output/github-contribution-grid-snake-dark.svg" width="100%" alt="GitHub contribution snake animation" />
-</picture>
+<img src="https://raw.githubusercontent.com/AyushDey10/AyushDey10/output/github-contribution-grid-snake-dark.svg" width="100%" alt="GitHub contribution snake animation" />
 </div>
 
 <br/>
