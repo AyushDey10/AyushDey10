@@ -22,7 +22,7 @@ query($login:String!){ user(login:$login){
   pullRequests{totalCount}
   issues{totalCount}
   repositories(ownerAffiliations:[OWNER],isFork:false,first:100){
-    totalCount nodes{stargazerCount}
+    totalCount nodes{stargazerCount languages(first:8,orderBy:{field:SIZE,direction:DESC}){edges{size node{name color}}}}
   }
   contributionsCollection{
     totalCommitContributions
@@ -51,7 +51,14 @@ def fetch(login):
     for x in days:
         cur = cur + 1 if x["contributionCount"] else 0
         best = max(best, cur)
+    langs = {}
+    for n in u["repositories"]["nodes"]:
+        for e in n["languages"]["edges"]:
+            nm = e["node"]["name"]
+            cur = langs.setdefault(nm, [0, e["node"]["color"] or CYAN])
+            cur[0] += e["size"]
     return dict(
+        langs=sorted(([k, v[0], v[1]] for k, v in langs.items()), key=lambda x: -x[1]),
         days=[(x["date"], x["contributionCount"]) for x in days],
         total=cc["contributionCalendar"]["totalContributions"],
         commits=cc["totalCommitContributions"],
@@ -70,7 +77,7 @@ def mock():
     random.seed(4)
     base = datetime.date.today() - datetime.timedelta(days=364)
     days = [((base + datetime.timedelta(days=i)).isoformat(), random.choice([0, 0, 1, 2, 3, 5, 8, 12])) for i in range(365)]
-    return dict(days=days, total=sum(c for _, c in days), commits=412, prs=17, issues=6, repos=24, stars=9, followers=14, streak=19,
+    return dict(langs=[['Python',52000,'#3572A5'],['Jupyter Notebook',30000,'#DA5B0B'],['JavaScript',16000,'#f1e05a'],['TypeScript',9000,'#3178c6'],['HTML',6000,'#e34c26'],['CSS',4000,'#563d7c']], days=days, total=sum(c for _, c in days), commits=412, prs=17, issues=6, repos=24, stars=9, followers=14, streak=19,
                 top=[dict(name=n, url="", lang=l, color=c, n=k) for n, l, c, k in [
                     ("KrishiMitra_AI", "Python", "#3572A5", 164), ("AI-Traffic-Management", "Python", "#3572A5", 97),
                     ("AI_Flood_Prediction", "Jupyter Notebook", "#DA5B0B", 61), ("AyushDey10", "Markdown", "#083fa1", 33),
@@ -196,6 +203,50 @@ def top_repos(d):
     return "".join(o)
 
 
+
+# ---------------------------------------------------------------- stats card
+def stats_card(d):
+    W, H = 440, 330
+    rows = [("Contributions (1y)", d["total"], CYAN), ("Commits (1y)", d["commits"], CYAN), ("Pull requests", d["prs"], VIOLET),
+            ("Issues", d["issues"], VIOLET), ("Stars earned", d["stars"], PINK), ("Repositories", d["repos"], PINK),
+            ("Followers", d["followers"], LIME)]
+    o = [head(W, H), title(W, "GITHUB STATS", "LIVE")]
+    for i, (lab, v, c) in enumerate(rows):
+        y = 92 + i * 33
+        o.append(f'<g opacity="0"><animate attributeName="opacity" values="0;1" dur="0.5s" begin="{i*0.12:.2f}s" fill="freeze"/>'
+                 f'<circle cx="38" cy="{y-4}" r="4" fill="{c}" filter="url(#gl)"><animate attributeName="opacity" values="1;0.3;1" dur="{2+i*0.3:.1f}s" repeatCount="indefinite"/></circle>'
+                 f'<text x="54" y="{y}" font-size="13.5" fill="#C9D6FF">{esc(lab)}</text>'
+                 f'<line x1="{54+len(lab)*8.4+8:.0f}" x2="{W-110}" y1="{y-4}" y2="{y-4}" stroke="{STROKE}" stroke-dasharray="2 5"/>'
+                 f'<text x="{W-30}" y="{y}" text-anchor="end" font-size="16" font-weight="800" fill="{c}">{v}</text></g>')
+    o.append("</svg>")
+    return "".join(o)
+
+
+def languages_card(d):
+    W, H = 440, 330
+    langs = d["langs"][:6]
+    tot = sum(x[1] for x in d["langs"]) or 1
+    o = [head(W, H), title(W, "TOP LANGUAGES", "BY CODE SIZE")]
+    bx, bw = 30, W - 60
+    o.append(f'<rect x="{bx}" y="82" width="{bw}" height="14" rx="7" fill="#141C3D"/>')
+    x = bx
+    for i, (n, sz, c) in enumerate(langs):
+        w = bw * sz / tot
+        o.append(f'<rect x="{x:.1f}" y="82" width="0" height="14" fill="{c}"><animate attributeName="width" values="0;{max(w-1,1):.1f}" dur="0.9s" begin="{i*0.2:.1f}s" fill="freeze"/></rect>')
+        x += w
+    for i, (n, sz, c) in enumerate(langs):
+        y = 130 + i * 30
+        pct = 100 * sz / tot
+        o.append(f'<g opacity="0"><animate attributeName="opacity" values="0;1" dur="0.5s" begin="{0.3+i*0.12:.2f}s" fill="freeze"/>'
+                 f'<circle cx="38" cy="{y-4}" r="5" fill="{c}" filter="url(#gl)"/>'
+                 f'<text x="54" y="{y}" font-size="13.5" fill="#C9D6FF">{esc(n)}</text>'
+                 f'<rect x="200" y="{y-12}" width="140" height="8" rx="4" fill="#141C3D"/>'
+                 f'<rect x="200" y="{y-12}" width="0" height="8" rx="4" fill="{c}"><animate attributeName="width" values="0;{140*pct/100:.1f}" dur="1s" begin="{0.5+i*0.12:.2f}s" fill="freeze"/></rect>'
+                 f'<text x="{W-30}" y="{y}" text-anchor="end" font-size="13" font-weight="800" fill="#fff">{pct:.1f}%</text></g>')
+    o.append("</svg>")
+    return "".join(o)
+
+
 def placeholder(name, sub, h):
     W = 900
     return "".join([head(W, h), title(W, name, "SYNC PENDING"),
@@ -212,9 +263,12 @@ def main():
         w("activity.svg", placeholder("CONTRIBUTION SIGNAL", sub, 330))
         w("trophies.svg", placeholder("ACHIEVEMENTS", sub, 330))
         w("top-repos.svg", placeholder("TOP REPOSITORIES", sub, 230))
+        w("stats.svg", placeholder("GITHUB STATS", sub, 330).replace("width=\"900\"", "width=\"440\"").replace("viewBox=\"0 0 900", "viewBox=\"0 0 440"))
+        w("languages.svg", placeholder("TOP LANGUAGES", sub, 330).replace("width=\"900\"", "width=\"440\"").replace("viewBox=\"0 0 900", "viewBox=\"0 0 440"))
         return
     d = mock() if "--mock" in sys.argv else fetch(login)
     w("activity.svg", activity(d)); w("trophies.svg", trophies(d)); w("top-repos.svg", top_repos(d))
+    w("stats.svg", stats_card(d)); w("languages.svg", languages_card(d))
     print("generated for", login)
 
 
