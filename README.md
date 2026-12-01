@@ -51,7 +51,7 @@ I learn by building practical applications, exploring intelligent systems, and w
 <td align="center" width="50%"><a href="https://github.com/AyushDey10/AI-Traffic-Management"><img src="assets/project-02.svg" width="100%" alt="AI Traffic Management — Traffic Analysis and Signal Optimization" /></a></td>
 </tr>
 <tr>
-<td align="center" width="50%"><a href="https://github.com/AyushDey10/AI_Flood_Prediction"><img src="assets/project-03.svg" width="100%" alt="AquaWatch AI — AI-Based Flood Prediction System" /></a></td>
+<td align="center" width="50%"><a href="https://github.com/AyushDey10/AquaWatch-AI"><img src="assets/project-03.svg" width="100%" alt="AquaWatch AI — AI-Based Flood Prediction System" /></a></td>
 <td align="center" width="50%"><a href="https://github.com/AyushDey10?tab=repositories"><img src="assets/project-04.svg" width="100%" alt="More experiments — explore all repositories" /></a></td>
 </tr>
 </table>
