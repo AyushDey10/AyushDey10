@@ -67,8 +67,8 @@ I learn by building practical applications, exploring intelligent systems, and w
 
 <br/>
 
-<img src="https://github-readme-stats.vercel.app/api?username=AyushDey10&show_icons=true&hide_border=false&border_color=1C2850&border_radius=16&bg_color=0A0E1F&title_color=22E4FF&icon_color=8B5CF6&text_color=E6EDFF&ring_color=FF3D9A&include_all_commits=true&count_private=true" height="190" alt="GitHub statistics" />
-<img src="https://github-readme-stats.vercel.app/api/top-langs/?username=AyushDey10&layout=compact&hide_border=false&border_color=1C2850&border_radius=16&bg_color=0A0E1F&title_color=22E4FF&text_color=E6EDFF" height="190" alt="Most used languages" />
+<img src="assets/stats.svg" width="49%" alt="GitHub stats" />
+<img src="assets/languages.svg" width="49%" alt="Top languages" />
 
 <img src="https://streak-stats.demolab.com?user=AyushDey10&hide_border=false&border_radius=16&background=0A0E1F&stroke=1C2850&ring=22E4FF&fire=FF3D9A&currStreakNum=FFFFFF&sideNums=FFFFFF&currStreakLabel=22E4FF&sideLabels=8B5CF6&dates=8091BB" width="82%" alt="GitHub contribution streak" />
 
